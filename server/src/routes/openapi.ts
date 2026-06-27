@@ -824,6 +824,85 @@ registry.registerPath({
   responses: { 200: r.ok(), 401: r.unauthorized },
 });
 
+// ─── Portfolio ──────────────────────────────────────────────────────────────
+
+registry.registerPath({
+  method: "get",
+  path: "/api/portfolio/sessions",
+  tags: ["portfolio"],
+  summary: "List portfolio session leases",
+  responses: { 200: r.ok(), 401: r.unauthorized },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/api/portfolio/llm-usage",
+  tags: ["portfolio"],
+  summary: "Get portfolio Codex LLM usage",
+  request: {
+    query: z.object({
+      days: z.coerce.number().int().positive().optional(),
+    }),
+  },
+  responses: { 200: r.ok(), 401: r.unauthorized },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/api/portfolio/autopilot",
+  tags: ["portfolio"],
+  summary: "Get portfolio autopilot status",
+  responses: { 200: r.ok(), 401: r.unauthorized },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/portfolio/autopilot/start",
+  tags: ["portfolio"],
+  summary: "Start autopilot for a portfolio repo",
+  request: {
+    body: jsonBody(
+      z.object({
+        repo: z.string().min(1),
+        maxSessions: z.number().int().positive().optional(),
+        maxHours: z.number().int().positive().optional(),
+        dryRun: z.boolean().optional(),
+      }),
+    ),
+  },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/portfolio/autopilot/stop",
+  tags: ["portfolio"],
+  summary: "Stop a portfolio autopilot process",
+  request: {
+    body: jsonBody(
+      z.object({
+        pid: z.number().int().positive(),
+      }),
+    ),
+  },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/portfolio/autopilot/gc-worktrees",
+  tags: ["portfolio"],
+  summary: "Run portfolio autopilot worktree garbage collection",
+  request: {
+    body: jsonBody(
+      z.object({
+        apply: z.boolean().optional(),
+      }),
+    ),
+  },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized },
+});
+
 registry.registerPath({
   method: "get",
   path: "/api/companies/{companyId}",

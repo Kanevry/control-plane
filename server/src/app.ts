@@ -31,6 +31,8 @@ import { costRoutes } from "./routes/costs.js";
 import { activityRoutes } from "./routes/activity.js";
 import { dashboardRoutes } from "./routes/dashboard.js";
 import { portfolioRoutes } from "./routes/portfolio.js";
+import { codexUsageRoutes } from "./routes/codex-usage.js";
+import { autopilotControlRoutes } from "./routes/autopilot-control.js";
 import { userProfileRoutes } from "./routes/user-profiles.js";
 import { sidebarBadgeRoutes } from "./routes/sidebar-badges.js";
 import { sidebarPreferenceRoutes } from "./routes/sidebar-preferences.js";
@@ -245,6 +247,8 @@ export async function createApp(
   api.use(activityRoutes(db));
   api.use(dashboardRoutes(db));
   api.use(portfolioRoutes());
+  api.use(codexUsageRoutes());
+  api.use(autopilotControlRoutes());
   api.use(userProfileRoutes(db));
   api.use(sidebarBadgeRoutes(db));
   api.use(sidebarPreferenceRoutes(db));

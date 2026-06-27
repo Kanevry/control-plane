@@ -9,6 +9,8 @@ import {
   SquarePen,
   Network,
   Radar,
+  BarChart3,
+  Zap,
   Boxes,
   Repeat,
   GitBranch,
@@ -214,6 +216,8 @@ export function Sidebar() {
           <SidebarNavItem to="/costs" label="Costs" icon={DollarSign} />
           <SidebarNavItem to="/activity" label="Activity" icon={History} />
           <SidebarNavItem to="/portfolio" label="Portfolio" icon={Radar} />
+          <SidebarNavItem to="/llm-usage" label="LLM Usage" icon={BarChart3} />
+          <SidebarNavItem to="/autopilot" label="Autopilot" icon={Zap} />
           <SidebarNavItem to="/company/settings" label="Settings" icon={Settings} />
         </SidebarSection>
 
