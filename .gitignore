@@ -51,6 +51,9 @@ diagnostics/
 # Doc maintenance cursor
 .doc-review-cursor
 
+# Internal OSS release-prep drafts (not for the public repo)
+docs/oss/
+
 # Playwright
 tests/e2e/test-results/
 tests/e2e/playwright-report/

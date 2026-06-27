@@ -11,7 +11,9 @@ import path from "node:path";
  */
 
 const DEFAULT_PORTFOLIO_ROOT =
-  process.env.PAPERCLIP_PORTFOLIO_ROOT || "/Users/bernhardgoetzendorfer/Projects";
+  process.env.PORTFOLIO_ROOT ??
+  process.env.PAPERCLIP_PORTFOLIO_ROOT ?? // legacy alias
+  process.cwd();
 
 // session-orchestrator encodes leases as `<branch>-<YYYY-MM-DD>-session-<n>`.
 const SEMANTIC_SUFFIX = /-\d{4}-\d{2}-\d{2}-session-\d+$/;
