@@ -8,6 +8,7 @@ import {
   Search,
   SquarePen,
   Network,
+  Radar,
   Boxes,
   Repeat,
   GitBranch,
@@ -212,6 +213,7 @@ export function Sidebar() {
           <SidebarNavItem to="/org" label="Org" icon={Network} />
           <SidebarNavItem to="/costs" label="Costs" icon={DollarSign} />
           <SidebarNavItem to="/activity" label="Activity" icon={History} />
+          <SidebarNavItem to="/portfolio" label="Portfolio" icon={Radar} />
           <SidebarNavItem to="/company/settings" label="Settings" icon={Settings} />
         </SidebarSection>
 
